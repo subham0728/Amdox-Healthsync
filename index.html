@@ -1,0 +1,1223 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Health Sync - High-Fidelity UI/UX Showcase</title>
+  
+  <!-- Inter & SF Pro-like Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=SF+Pro+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- FontAwesome for Premium Medical Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    :root {
+      --bg-primary: #F4FAFF;
+      --bg-secondary: #EAF4FF;
+      --brand-primary: #3B82F6;
+      --brand-secondary: #22D3EE;
+      --text-dark: #0F172A;
+      --text-muted: #64748B;
+      --text-success: #10B981;
+      --text-error: #EF4444;
+      --text-warning: #F59E0B;
+      --glass-bg: rgba(255, 255, 255, 0.7);
+      --glass-border: rgba(255, 255, 255, 0.6);
+      --card-shadow: 0 8px 32px 0 rgba(59, 130, 246, 0.04);
+      --premium-gradient: linear-gradient(135deg, #3B82F6 0%, #22D3EE 100%);
+      --sos-gradient: linear-gradient(135deg, #EF4444 0%, #F43F5E 100%);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      background: #090D16;
+      color: #FFFFFF;
+      min-height: 100vh;
+      padding: 40px 20px;
+      overflow-x: auto;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    /* Horizontal Horizon Board for Canvas Workspace Layout */
+    .canvas-workspace {
+      display: flex;
+      gap: 40px;
+      padding: 20px 10px;
+      align-items: flex-start;
+    }
+
+    /* iPhone 15 Frame Wrapper Spec: 393px x 852px */
+    .iphone-15-frame {
+      width: 393px;
+      height: 852px;
+      background: var(--bg-primary);
+      border-radius: 48px;
+      position: relative;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7), 0 0 0 12px #1E293B, 0 0 0 13px #334155;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+      color: var(--text-dark);
+    }
+
+    /* Screen Title Tag for Canvas Organization */
+    .canvas-item {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .screen-tag {
+      font-size: 14px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: #64748B;
+      background: rgba(30, 41, 59, 0.5);
+      padding: 6px 16px;
+      border-radius: 20px;
+      width: fit-content;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    /* iOS System Top Elements Configuration */
+    .ios-status-bar {
+      height: 44px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 32px 0 36px;
+      font-size: 14px;
+      font-weight: 600;
+      font-family: 'SF Pro Display', sans-serif;
+      z-index: 999;
+      position: relative;
+    }
+
+    .ios-status-bar.light-text {
+      color: #FFFFFF;
+    }
+
+    .ios-status-bar.dark-text {
+      color: var(--text-dark);
+    }
+
+    .ios-icons {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .dynamic-island {
+      position: absolute;
+      top: 11px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 110px;
+      height: 30px;
+      background: #000000;
+      border-radius: 20px;
+      z-index: 1000;
+    }
+
+    /* Shared High-Fidelity UI Layout Modules */
+    .screen-content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+      padding: 0 24px 24px 24px;
+      position: relative;
+    }
+
+    /* Hide standard scrollbars to preserve aesthetic presentation look */
+    .screen-content::-webkit-scrollbar {
+      display: none;
+    }
+
+    .header-action-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 12px;
+      margin-bottom: 20px;
+    }
+
+    .circle-icon-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      border: 1px solid var(--bg-secondary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-dark);
+      cursor: pointer;
+      box-shadow: var(--card-shadow);
+    }
+
+    /* Glassmorphism Standard Element */
+    .glass-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--glass-border);
+      border-radius: 24px;
+      padding: 20px;
+      box-shadow: var(--card-shadow);
+    }
+
+    .white-card {
+      background: #FFFFFF;
+      border-radius: 24px;
+      padding: 20px;
+      border: 1px solid rgba(59, 130, 246, 0.05);
+      box-shadow: var(--card-shadow);
+    }
+
+    /* Form Fields UI styling */
+    .input-group {
+      margin-bottom: 16px;
+    }
+
+    .input-group label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+      padding-left: 4px;
+    }
+
+    .input-wrapper {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .input-wrapper i {
+      position: absolute;
+      left: 16px;
+      color: var(--brand-primary);
+    }
+
+    .input-wrapper input {
+      width: 100%;
+      height: 52px;
+      background: #FFFFFF;
+      border: 1px solid var(--bg-secondary);
+      border-radius: 16px;
+      padding: 0 16px 0 46px;
+      font-size: 14px;
+      color: var(--text-dark);
+      outline: none;
+    }
+
+    /* CTA Premium Action Controls */
+    .btn-gradient {
+      width: 100%;
+      height: 54px;
+      background: var(--premium-gradient);
+      border: none;
+      border-radius: 18px;
+      color: #FFFFFF;
+      font-size: 16px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      box-shadow: 0 10px 20px rgba(59, 130, 246, 0.2);
+      cursor: pointer;
+    }
+
+    .btn-white {
+      width: 100%;
+      height: 54px;
+      background: #FFFFFF;
+      border: 1px solid var(--bg-secondary);
+      border-radius: 18px;
+      color: var(--text-dark);
+      font-size: 16px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      box-shadow: var(--card-shadow);
+      cursor: pointer;
+    }
+
+    /* Floating Navigation Elements */
+    .bottom-nav-bar {
+      height: 84px;
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(20px);
+      border-top: 1px solid var(--bg-secondary);
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      padding-bottom: 12px;
+    }
+
+    .nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      color: var(--text-muted);
+      font-size: 11px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .nav-item.active {
+      color: var(--brand-primary);
+    }
+
+    .nav-item i {
+      font-size: 20px;
+    }
+
+    /* iOS Indicator Bar Track */
+    .ios-home-indicator {
+      position: absolute;
+      bottom: 8px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 134px;
+      height: 5px;
+      background: #000000;
+      border-radius: 10px;
+    }
+    
+    .ios-home-indicator.light {
+      background: #FFFFFF;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="canvas-workspace">
+
+    <!-- SCREEN 1: SPLASH SCREEN -->
+    <div class="canvas-item">
+      <div class="screen-tag">01. Splash Screen</div>
+      <div class="iphone-15-frame" style="background: var(--premium-gradient); justify-content: center; align-items: center;">
+        <div class="dynamic-island"></div>
+        <div class="ios-status-bar light-text">
+          <div>9:41</div>
+          <div class="ios-icons"><i class="fas fa-signal"></i><i class="fas fa-wifi"></i><i class="fas fa-battery-full"></i></div>
+        </div>
+        
+        <div style="flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 16px;">
+          <div style="width: 96px; height: 96px; background: rgba(255,255,255,0.15); border-radius: 28px; display: flex; align-items: center; justify-content: center; backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.25);">
+            <i class="fas fa-heart-pulse" style="font-size: 44px; color: #FFFFFF;"></i>
+          </div>
+          <h1 style="color: #FFFFFF; font-size: 32px; font-weight: 800; letter-spacing: -0.5px;">Health Sync</h1>
+          <p style="color: rgba(255,255,255,0.75); font-size: 14px; font-weight: 500;">Your Health, Synchronized.</p>
+        </div>
+        
+        <div style="margin-bottom: 60px; display: flex; flex-direction: column; align-items: center; gap: 20px;">
+          <div style="width: 24px; height: 24px; border: 3px solid rgba(255,255,255,0.3); border-top-color: #FFFFFF; border-radius: 50%; animation: spin 1s linear infinite;"></div>
+        </div>
+        <div class="ios-home-indicator light"></div>
+      </div>
+    </div>
+
+    <!-- SCREEN 2: ONBOARDING -->
+    <div class="canvas-item">
+      <div class="screen-tag">02. Onboarding</div>
+      <div class="iphone-15-frame">
+        <div class="dynamic-island"></div>
+        <div class="ios-status-bar dark-text">
+          <div>9:41</div>
+          <div class="ios-icons"><i class="fas fa-signal"></i><i class="fas fa-wifi"></i><i class="fas fa-battery-full"></i></div>
+        </div>
+        
+        <div class="screen-content" style="justify-content: space-between; padding-top: 20px;">
+          <div style="text-align: right;"><span style="color: var(--brand-primary); font-weight: 600; font-size: 14px;">Skip</span></div>
+          
+          <!-- Premium Medical Graph Mock Illustration -->
+          <div style="display: flex; justify-content: center; align-items: center; margin: 20px 0;">
+            <div class="glass-card" style="width: 280px; height: 280px; display: flex; flex-direction: column; justify-content: center; align-items: center; background: linear-gradient(180deg, #FFFFFF 0%, #EAF4FF 100%); position: relative; overflow: hidden;">
+              <div style="position: absolute; top: 20px; left: 20px; display: flex; align-items: center; gap: 8px;">
+                <div style="width: 10px; height: 10px; background: var(--brand-primary); border-radius: 50%;"></div>
+                <span style="font-size: 12px; font-weight: 700; color: var(--text-dark);">AI Vitals Real-Time</span>
+              </div>
+              <i class="fas fa-chart-line" style="font-size: 96px; color: var(--brand-primary); opacity: 0.8;"></i>
+              <div class="glass-card" style="position: absolute; bottom: 20px; padding: 10px 16px; border-radius: 12px; display: flex; align-items: center; gap: 8px; background: rgba(255,255,255,0.9);">
+                <i class="fas fa-bolt" style="color: var(--brand-secondary);"></i>
+                <span style="font-size: 12px; font-weight: 600;">Predictive Health Core</span>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <h2 style="font-size: 26px; font-weight: 700; color: var(--text-dark); line-height: 1.3; margin-bottom: 12px;">Predictive Health Insights Engine</h2>
+            <p style="color: var(--text-muted); font-size: 15px; line-height: 1.5; margin-bottom: 32px;">Advanced metrics tracking logs ecosystem telemetry to predict body adjustments before metrics deviate.</p>
+            
+            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px;">
+              <div style="display: flex; gap: 6px;">
+                <div style="width: 24px; height: 8px; background: var(--brand-primary); border-radius: 4px;"></div>
+                <div style="width: 8px; height: 8px; background: var(--bg-secondary); border-radius: 4px;"></div>
+                <div style="width: 8px; height: 8px; background: var(--bg-secondary); border-radius: 4px;"></div>
+              </div>
+              <button class="circle-icon-btn" style="background: var(--brand-primary); color: white; border: none; width: 54px; height: 54px; border-radius: 18px;">
+                <i class="fas fa-arrow-right"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="ios-home-indicator"></div>
+      </div>
+    </div>
+
+    <!-- SCREEN 3: LOGIN -->
+    <div class="canvas-item">
+      <div class="screen-tag">03. Login</div>
+      <div class="iphone-15-frame">
+        <div class="dynamic-island"></div>
+        <div class="ios-status-bar dark-text">
+          <div>9:41</div>
+          <div class="ios-icons"><i class="fas fa-signal"></i><i class="fas fa-wifi"></i><i class="fas fa-battery-full"></i></div>
+        </div>
+        
+        <div class="screen-content" style="padding-top: 20px;">
+          <div class="header-action-bar">
+            <div class="circle-icon-btn"><i class="fas fa-chevron-left"></i></div>
+          </div>
+
+          <h2 style="font-size: 28px; font-weight: 700; color: var(--text-dark); margin-bottom: 8px;">Welcome Back</h2>
+          <p style="color: var(--text-muted); font-size: 15px; margin-bottom: 32px;">Secure clinical dashboard credential gateway</p>
+
+          <div class="input-group">
+            <label>ENTER REGISTERED EMAIL</label>
+            <div class="input-wrapper">
+              <i class="far fa-envelope"></i>
+              <input type="email" value="sam.kumar@example.com">
+            </div>
+          </div>
+
+          <div class="input-group" style="margin-bottom: 12px;">
+            <label>SECURITY ACCOUNT ACCESS KEY</label>
+            <div class="input-wrapper">
+              <i class="fas fa-lock"></i>
+              <input type="password" value="••••••••••••">
+              <i class="far fa-eye" style="left: auto; right: 16px; color: var(--text-muted);"></i>
+            </div>
+          </div>
+
+          <div style="text-align: right; margin-bottom: 32px;">
+            <span style="color: var(--brand-primary); font-size: 13px; font-weight: 600;">Forgot Security Key?</span>
+          </div>
+
+          <button class="btn-gradient" style="margin-bottom: 24px;">
+            <span>Authorize Security Link</span>
+            <i class="fas fa-shield-halved"></i>
+          </button>
+
+          <div style="display: flex; align-items: center; gap: 16px; margin-bottom: 24px;">
+            <div style="flex: 1; height: 1px; background: var(--bg-secondary);"></div>
+            <span style="color: var(--text-muted); font-size: 12px; font-weight: 600;">OR BIOMETRIC TOUCH</span>
+            <div style="flex: 1; height: 1px; background: var(--bg-secondary);"></div>
+          </div>
+
+          <button class="btn-white" style="margin-bottom: 40px;">
+            <i class="fas fa-face-id" style="color: var(--brand-primary); font-size: 20px;"></i>
+            <span>Use Apple Face ID Secure Scan</span>
+          </button>
+
+          <p style="text-align: center; color: var(--text-muted); font-size: 14px;">New to ecosystem? <span style="color: var(--brand-primary); font-weight: 600;">Request Access</span></p>
+        </div>
+        <div class="ios-home-indicator"></div>
+      </div>
+    </div>
+
+    <!-- SCREEN 4: SIGNUP -->
+    <div class="canvas-item">
+      <div class="screen-tag">04. Signup</div>
+      <div class="iphone-15-frame">
+        <div class="dynamic-island"></div>
+        <div class="ios-status-bar dark-text">
+          <div>9:41</div>
+          <div class="ios-icons"><i class="fas fa-signal"></i><i class="fas fa-wifi"></i><i class="fas fa-battery-full"></i></div>
+        </div>
+        
+        <div class="screen-content" style="padding-top: 20px;">
+          <div class="header-action-bar">
+            <div class="circle-icon-btn"><i class="fas fa-chevron-left"></i></div>
+          </div>
+
+          <h2 style="font-size: 28px; font-weight: 700; color: var(--text-dark); margin-bottom: 8px;">Create Profile</h2>
+          <p style="color: var(--text-muted); font-size: 15px; margin-bottom: 24px;">Initialize biometric health telemetry mapping</p>
+
+          <div class="input-group">
+            <label>PATIENT FULL LEGAL NAME</label>
+            <div class="input-wrapper">
+              <i class="far fa-user"></i>
+              <input type="text" value="Subham Kumar">
+            </div>
+          </div>
+
+          <div class="input-group">
+            <label>COMMUNICATION SECURE EMAIL</label>
+            <div class="input-wrapper">
+              <i class="far fa-envelope"></i>
+              <input type="email" value="sam.kumar@example.com">
+            </div>
+          </div>
+
+          <div class="input-group" style="margin-bottom: 24px;">
+            <label>GENERATE PRIMARY SECURITY ACCESS KEY</label>
+            <div class="input-wrapper">
+              <i class="fas fa-lock"></i>
+              <input type="password" value="••••••••••••">
+            </div>
+          </div>
+
+          <div style="display: flex; gap: 12px; align-items: flex-start; margin-bottom: 32px;">
+            <div style="width: 22px; height: 22px; border-radius: 6px; background: var(--brand-primary); display: flex; align-items: center; justify-content: center; color: white; font-size: 12px; flex-shrink: 0; margin-top: 2px;">
+              <i class="fas fa-check"></i>
+            </div>
+            <p style="font-size: 13px; color: var(--text-muted); line-height: 1.4;">I authorize Health Sync to link ecosystem health metrics to verified node registers under HIPAA protection protocols.</p>
+          </div>
+
+          <button class="btn-gradient" style="margin-bottom: 24px;">
+            <span>Agree & Initialize Node</span>
+          </button>
+
+          <p style="text-align: center; color: var(--text-muted); font-size: 14px;">Registered node holder? <span style="color: var(--brand-primary); font-weight: 600;">Sign In</span></p>
+        </div>
+        <div class="ios-home-indicator"></div>
+      </div>
+    </div>
+
+    
+     <!-- SCREEN 5: HOME DASHBOARD -->
+    <div class="canvas-item">
+      <div class="screen-tag">05. Home Dashboard</div>
+      <div class="iphone-15-frame">
+        <div class="dynamic-island"></div>
+        <div class="ios-status-bar dark-text">
+          <div>9:41</div>
+          <div class="ios-icons"><i class="fas fa-signal"></i><i class="fas fa-wifi"></i><i class="fas fa-battery-full"></i></div>
+        </div>
+        
+        <div class="screen-content" style="padding-bottom: 0;">
+          <div class="header-action-bar" style="margin-bottom: 16px;">
+            <div style="display: flex; align-items: center; gap: 12px;">
+              <div style="width: 44px; height: 44px; border-radius: 50%; background: #EAF4FF; border: 2px solid #FFFFFF; box-shadow: var(--card-shadow); overflow: hidden; display: flex; align-items: center; justify-content: center; font-weight: 700; color: var(--brand-primary);">SK</div>
+              <div>
+                <p style="font-size: 12px; color: var(--text-muted); font-weight: 500;">Welcome Back</p>
+                <h4 style="font-size: 16px; font-weight: 700; color: var(--text-dark);">Sam Kumar 👋</h4>
+              </div>
+            </div>
+            <div class="circle-icon-btn"><i class="far fa-bell"></i></div>
+          </div>
+
+          <!-- Premium Radial Health Score Widget Matrix -->
+          <div class="glass-card" style="background: var(--premium-gradient); color: #FFFFFF; padding: 20px; position: relative; margin-bottom: 20px; overflow: hidden;">
+            <div style="position: absolute; right: -20px; top: -20px; width: 140px; height: 140px; background: rgba(255,255,255,0.08); border-radius: 50%;"></div>
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <div>
+                <span style="font-size: 11px; font-weight: 700; background: rgba(255,255,255,0.2); padding: 4px 10px; border-radius: 20px; text-transform: uppercase;">Ecosystem Index</span>
+                <h3 style="font-size: 24px; font-weight: 700; margin: 8px 0 4px 0;">Vitals: Optimal</h3>
+                <p style="font-size: 13px; color: rgba(255,255,255,0.8);">All metric telemetry within 2% margin balance</p>
+              </div>
+              <div style="width: 68px; height: 68px; border-radius: 50%; border: 6px solid rgba(255,255,255,0.2); border-top-color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 18px;">88%</div>
+            </div>
+          </div>
+
+          <h4 style="font-size: 16px; font-weight: 700; margin-bottom: 12px;">Real-Time Body Diagnostics</h4>
+          
+          <!-- Biometric 2x2 Layout Specs Grid -->
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 20px;">
+            <div class="white-card" style="padding: 16px;">
+              <div style="display: flex; justify-content: space-between; margin-bottom: 12px;">
+                <div style="width: 32px; height: 32px; background: #FFEAF0; border-radius: 10px; display: flex; align-items: center; justify-content: center; color: #FF4D7B;"><i class="fas fa-heart"></i></div>
+                <span style="font-size: 11px; color: var(--text-success); font-weight: 600;"><i class="fas fa-arrow-flat"></i> Stable</span>
+              </div>
+              <p style="font-size: 12px; color: var(--text-muted); font-weight: 500;">Heart Rate</p>
+              <h3 style="font-size: 20px; font-weight: 700; margin-top: 2px;">72 <span style="font-size: 12px; font-weight: 500; color: var(--text-muted);">BPM</span></h3>
+            </div>
+            
+            <div class="white-card" style="padding: 16px;">
+              <div style="display: flex; justify-content: space-between; margin-bottom: 12px;">
+                <div style="width: 32px; height: 32px; background: #E6F9FF; border-radius: 10px; display: flex; align-items: center; justify-content: center; color: #00C2FF;"><i class="fas fa-droplet"></i></div>
+                <span style="font-size: 11px; color: var(--text-success); font-weight: 600;">118/75</span>
+              </div>
+              <p style="font-size: 12px; color: var(--text-muted); font-weight: 500;">Blood Pressure</p>
+              <h3 style="font-size: 20px; font-weight: 700; margin-top: 2px;">Normal <span style="font-size: 11px; font-weight: 500; color: var(--text-success);">mmHg</span></h3>
+            </div>
+          </div>
+
+          <!-- Upcoming Schedule Strip Card -->
+          <div class="white-card" style="padding: 14px 18px; display: flex; align-items: center; justify-content: space-between; background: #F8FAFC; border: 1px dashed var(--brand-primary); border-radius: 18px; margin-bottom: 16px;">
+            <div style="display: flex; align-items: center; gap: 12px;">
+              <i class="far fa-calendar-check" style="color: var(--brand-primary); font-size: 20px;"></i>
+              <div>
+                <p style="font-size: 13px; font-weight: 700;">Dr. Elena Rostova</p>
+                <p style="font-size: 11px; color: var(--text-muted);">Cardiology consult • Today, 14:30</p>
+              </div>
+            </div>
+            <i class="fas fa-chevron-right" style="font-size: 12px; color: var(--text-muted);"></i>
+          </div>
+
+        </div>
+
+        <div class="bottom-nav-bar">
+          <div class="nav-item active"><i class="fas fa-house"></i><span>Home</span></div>
+          <div class="nav-item"><i class="far fa-calendar"></i><span>Booking</span></div>
+          <div class="nav-item"><i class="far fa-file-lines"></i><span>Reports</span></div>
+          <div class="nav-item"><i class="far fa-comment-dots"></i><span>Chat</span></div>
+          <div class="nav-item"><i class="far fa-user"></i><span>Profile</span></div>
+        </div>
+        <div class="ios-home-indicator"></div>
+      </div>
+    </div>
+
+    <!-- SCREEN 6: DOCTOR APPOINTMENT -->
+    <div class="canvas-item">
+      <div class="screen-tag">06. Doctor Appointment</div>
+      <div class="iphone-15-frame">
+        <div class="dynamic-island"></div>
+        <div class="ios-status-bar dark-text">
+          <div>9:41</div>
+          <div class="ios-icons"><i class="fas fa-signal"></i><i class="fas fa-wifi"></i><i class="fas fa-battery-full"></i></div>
+        </div>
+        
+        <div class="screen-content" style="padding-bottom: 0;">
+          <div class="header-action-bar" style="margin-bottom: 16px;">
+            <div class="circle-icon-btn"><i class="fas fa-chevron-left"></i></div>
+            <h4 style="font-size: 16px; font-weight: 700;">Find Care Expert</h4>
+            <div class="circle-icon-btn"><i class="fas fa-sliders"></i></div>
+          </div>
+
+          <!-- Embedded Search Bar UI Component -->
+          <div class="input-wrapper" style="margin-bottom: 20px;">
+            <i class="fas fa-magnifying-glass" style="color: var(--text-muted);"></i>
+            <input type="text" placeholder="Search specialized pathology, clinicians..." style="padding-left: 46px; background: #FFFFFF; height: 48px; border-radius: 14px;">
+          </div>
+
+          <!-- Category Chips Horizontal Slider Strip -->
+          <div style="display: flex; gap: 8px; margin-bottom: 24px; overflow-x: auto; padding-bottom: 4px;">
+            <span style="background: var(--brand-primary); color: white; padding: 8px 16px; border-radius: 20px; font-size: 13px; font-weight: 600; flex-shrink: 0;">🧠 Neurology</span>
+            <span style="background: #FFFFFF; color: var(--text-dark); padding: 8px 16px; border-radius: 20px; font-size: 13px; font-weight: 600; flex-shrink: 0; border: 1px solid var(--bg-secondary);">🫀 Cardiology</span>
+            <span style="background: #FFFFFF; color: var(--text-dark); padding: 8px 16px; border-radius: 20px; font-size: 13px; font-weight: 600; flex-shrink: 0; border: 1px solid var(--bg-secondary);">🦷 Dental</span>
+          </div>
+
+          <h4 style="font-size: 16px; font-weight: 700; margin-bottom: 14px;">Available Medical Officers</h4>
+
+          <!-- Specialized Clinician Match High Fidelity Card Layout -->
+          <div class="white-card" style="margin-bottom: 16px; display: flex; flex-direction: column; gap: 16px;">
+            <div style="display: flex; gap: 14px;">
+              <div style="width: 64px; height: 64px; border-radius: 16px; background: #EAF4FF; display: flex; align-items: center; justify-content: center; font-weight: 800; color: var(--brand-primary); font-size: 20px;">ER</div>
+              <div style="flex: 1;">
+                <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+                  <h4 style="font-size: 16px; font-weight: 700;">Dr. Elena Rostova</h4>
+                  <span style="font-size: 12px; color: var(--text-warning); font-weight: 600;"><i class="fas fa-star"></i> 4.9</span>
+                </div>
+                <p style="font-size: 13px; color: var(--text-muted); margin-top: 2px;">Senior Neurological Practitioner</p>
+                <p style="font-size: 12px; color: var(--brand-primary); font-weight: 600; margin-top: 6px;"><i class="far fa-clock"></i> 12 Years Clinical Experience</p>
+              </div>
+            </div>
+            <div style="height: 1px; background: var(--bg-secondary);"></div>
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <span style="font-size: 14px; font-weight: 700;">$120<span style="font-size: 12px; color: var(--text-muted); font-weight: 400;">/hr consultation</span></span>
+              <button style="background: var(--brand-primary); border: none; color: white; padding: 8px 16px; border-radius: 10px; font-size: 12px; font-weight: 600;">Book Slot</button>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="bottom-nav-bar">
+          <div class="nav-item"><i class="fas fa-house"></i><span>Home</span></div>
+          <div class="nav-item active"><i class="far fa-calendar"></i><span>Booking</span></div>
+          <div class="nav-item"><i class="far fa-file-lines"></i><span>Reports</span></div>
+          <div class="nav-item"><i class="far fa-comment-dots"></i><span>Chat</span></div>
+          <div class="nav-item"><i class="far fa-user"></i><span>Profile</span></div>
+        </div>
+        <div class="ios-home-indicator"></div>
+      </div>
+    </div>
+
+    <!-- SCREEN 7: DOCTOR PROFILE -->
+    <div class="canvas-item">
+      <div class="screen-tag">07. Doctor Profile</div>
+      <div class="iphone-15-frame">
+        <div class="dynamic-island"></div>
+        <div class="ios-status-bar dark-text">
+          <div>9:41</div>
+          <div class="ios-icons"><i class="fas fa-signal"></i><i class="fas fa-wifi"></i><i class="fas fa-battery-full"></i></div>
+        </div>
+        
+        <div class="screen-content" style="padding-top: 20px;">
+          <div class="header-action-bar">
+            <div class="circle-icon-btn"><i class="fas fa-chevron-left"></i></div>
+            <div class="circle-icon-btn"><i class="far fa-heart"></i></div>
+          </div>
+
+          <!-- Centered Profile Layout Header Grid Info Blocks -->
+          <div style="display: flex; flex-direction: column; align-items: center; text-align: center; margin-bottom: 24px;">
+            <div style="width: 90px; height: 90px; border-radius: 28px; background: #EAF4FF; display: flex; align-items: center; justify-content: center; font-weight: 800; color: var(--brand-primary); font-size: 32px; margin-bottom: 14px; box-shadow: var(--card-shadow);">ER</div>
+            <h3 style="font-size: 22px; font-weight: 700; color: var(--text-dark);">Dr. Elena Rostova</h3>
+            <p style="font-size: 14px; color: var(--text-muted); margin-top: 4px;">Neuro-Diagnostics Department Lead</p>
+            
+            <div style="display: flex; gap: 16px; margin-top: 16px;">
+              <div style="background: #FFFFFF; padding: 10px 16px; border-radius: 14px; text-align: center; border: 1px solid var(--bg-secondary);">
+                <p style="font-size: 11px; color: var(--text-muted); font-weight: 500;">Patients</p>
+                <p style="font-size: 15px; font-weight: 700; color: var(--brand-primary); margin-top: 2px;">4.8K+</p>
+              </div>
+              <div style="background: #FFFFFF; padding: 10px 16px; border-radius: 14px; text-align: center; border: 1px solid var(--bg-secondary);">
+                <p style="font-size: 11px; color: var(--text-muted); font-weight: 500;">Rating</p>
+                <p style="font-size: 15px; font-weight: 700; color: var(--text-warning); margin-top: 2px;">4.9 ★</p>
+              </div>
+            </div>
+          </div>
+
+          <h4 style="font-size: 15px; font-weight: 700; margin-bottom: 8px;">Biography Statement</h4>
+          <p style="font-size: 13px; color: var(--text-muted); line-height: 1.5; margin-bottom: 24px;">Specializing in non-invasive neural monitoring models, cranial pathing evaluations, and responsive cortical data analysis interfaces.</p>
+
+          <h4 style="font-size: 15px; font-weight: 700; margin-bottom: 12px;">Choose Consultation Slot</h4>
+          
+          <!-- Calendar Horizontal Strip Picker UI Component -->
+          <div style="display: flex; gap: 10px; margin-bottom: 24px;">
+            <div style="flex: 1; background: #FFFFFF; border: 1px solid var(--bg-secondary); border-radius: 14px; padding: 10px; text-align: center;">
+              <p style="font-size: 11px; color: var(--text-muted);">Mon</p><p style="font-size: 16px; font-weight: 700; margin-top: 2px;">25</p>
+            </div>
+            <div style="flex: 1; background: var(--brand-primary); color: white; border-radius: 14px; padding: 10px; text-align: center; box-shadow: 0 8px 16px rgba(59,130,246,0.25);">
+              <p style="font-size: 11px; opacity: 0.8;">Tue</p><p style="font-size: 16px; font-weight: 700; margin-top: 2px;">26</p>
+            </div>
+            <div style="flex: 1; background: #FFFFFF; border: 1px solid var(--bg-secondary); border-radius: 14px; padding: 10px; text-align: center;">
+              <p style="font-size: 11px; color: var(--text-muted);">Wed</p><p style="font-size: 16px; font-weight: 700; margin-top: 2px;">27</p>
+            </div>
+          </div>
+
+          <button class="btn-gradient" style="margin-top: auto;">Initialize Secure Booking</button>
+        </div>
+        <div class="ios-home-indicator"></div>
+      </div>
+    </div>
+
+    <!-- SCREEN 8: REPORTS & ANALYTICS -->
+    <div class="canvas-item">
+      <div class="screen-tag">08. Reports & Analytics</div>
+      <div class="iphone-15-frame">
+        <div class="dynamic-island"></div>
+        <div class="ios-status-bar dark-text">
+          <div>9:41</div>
+          <div class="ios-icons"><i class="fas fa-signal"></i><i class="fas fa-wifi"></i><i class="fas fa-battery-full"></i></div>
+        </div>
+        
+        <div class="screen-content" style="padding-bottom: 0;">
+          <div class="header-action-bar" style="margin-bottom: 16px;">
+            <div class="circle-icon-btn"><i class="fas fa-chevron-left"></i></div>
+            <h4 style="font-size: 16px; font-weight: 700;">Pathology Charts</h4>
+            <div class="circle-icon-btn"><i class="fas fa-arrow-up-from-bracket"></i></div>
+          </div>
+
+          <!-- Beautiful High-Fidelity Custom Bezier Chart Block Container -->
+          <div class="white-card" style="padding: 16px; margin-bottom: 20px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+              <div>
+                <p style="font-size: 11px; color: var(--text-muted); font-weight: 600; text-transform: uppercase;">Cholesterol Metrics (LDL Profile)</p>
+                <h3 style="font-size: 22px; font-weight: 700; margin-top: 2px; color: var(--text-dark);">134 <span style="font-size: 12px; font-weight: 500; color: var(--text-muted);">mg/dL</span></h3>
+              </div>
+              <span style="background: #EAF4FF; color: var(--brand-primary); font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 12px;">Optimal Range</span>
+            </div>
+            
+            <!-- Simulated High Fidelity Analytical Graph Canvas Area -->
+            <div style="height: 120px; display: flex; align-items: flex-end; gap: 14px; padding: 10px 0; position: relative;">
+              <div style="position: absolute; width: 100%; height: 1px; background: var(--bg-secondary); bottom: 40px; border-dash: 4px;"></div>
+              <div style="flex: 1; height: 40%; background: var(--bg-secondary); border-radius: 4px; position: relative;"></div>
+              <div style="flex: 1; height: 65%; background: var(--bg-secondary); border-radius: 4px;"></div>
+              <div style="flex: 1; height: 85%; background: var(--premium-gradient); border-radius: 4px; display: flex; justify-content: center;"><div style="width: 6px; height: 6px; background: white; border-radius: 50%; margin-top: 4px;"></div></div>
+              <div style="flex: 1; height: 50%; background: var(--bg-secondary); border-radius: 4px;"></div>
+            </div>
+            <div style="display: flex; justify-content: space-between; color: var(--text-muted); font-size: 11px; font-weight: 600; margin-top: 8px; padding: 0 4px;">
+              <span>MAR</span><span>APR</span><span>MAY (NOW)</span><span>JUN</span>
+            </div>
+          </div>
+
+          <h4 style="font-size: 16px; font-weight: 700; margin-bottom: 12px;">Recent PDF Transcripts</h4>
+
+          <!-- Downloadable Pathology Card Document Item -->
+          <div class="white-card" style="display: flex; align-items: center; justify-content: space-between; padding: 16px; margin-bottom: 12px;">
+            <div style="display: flex; align-items: center; gap: 14px;">
+              <div style="width: 44px; height: 44px; background: #FFEBEF; color: #FF3B6F; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 18px;"><i class="far fa-file-pdf"></i></div>
+              <div>
+                <h5 style="font-size: 14px; font-weight: 700;">Complete Blood Count Lab</h5>
+                <p style="font-size: 11px; color: var(--text-muted); margin-top: 2px;">Verified by Dr. Aris • 2 days ago</p>
+              </div>
+            </div>
+            <div class="circle-icon-btn" style="width: 36px; height: 36px; border-radius: 10px;"><i class="fas fa-download" style="font-size: 13px; color: var(--text-muted);"></i></div>
+          </div>
+
+        </div>
+
+        <div class="bottom-nav-bar">
+          <div class="nav-item"><i class="fas fa-house"></i><span>Home</span></div>
+          <div class="nav-item"><i class="far fa-calendar"></i><span>Booking</span></div>
+          <div class="nav-item active"><i class="far fa-file-lines"></i><span>Reports</span></div>
+          <div class="nav-item"><i class="far fa-comment-dots"></i><span>Chat</span></div>
+          <div class="nav-item"><i class="far fa-user"></i><span>Profile</span></div>
+        </div>
+        <div class="ios-home-indicator"></div>
+      </div>
+    </div>
+
+    <!-- SCREEN 9: MEDICINE REMINDER -->
+    <div class="canvas-item">
+      <div class="screen-tag">09. Medicine Reminder</div>
+      <div class="iphone-15-frame">
+        <div class="dynamic-island"></div>
+        <div class="ios-status-bar dark-text">
+          <div>9:41</div>
+          <div class="ios-icons"><i class="fas fa-signal"></i><i class="fas fa-wifi"></i><i class="fas fa-battery-full"></i></div>
+        </div>
+        
+        <div class="screen-content" style="padding-top: 20px;">
+          <div class="header-action-bar">
+            <div class="circle-icon-btn"><i class="fas fa-chevron-left"></i></div>
+            <h4 style="font-size: 16px; font-weight: 700;">Pharmacy Schedule</h4>
+            <div class="circle-icon-btn"><i class="fas fa-plus"></i></div>
+          </div>
+
+          <!-- Medical Treatment Routine Card Track -->
+          <div class="white-card" style="border-left: 4px solid var(--brand-primary); margin-bottom: 16px; display: flex; align-items: center; justify-content: space-between;">
+            <div>
+              <span style="font-size: 11px; background: #EAF4FF; color: var(--brand-primary); padding: 2px 8px; border-radius: 8px; font-weight: 700;">AFTER LUNCH</span>
+              <h4 style="font-size: 16px; font-weight: 700; margin-top: 6px;">Metformin Hydrochloride</h4>
+              <p style="font-size: 12px; color: var(--text-muted); margin-top: 2px;">Dosage standard: 500mg • Single Pill</p>
+              <p style="font-size: 13px; color: var(--brand-primary); font-weight: 600; margin-top: 8px;"><i class="far fa-clock"></i> Scheduled: 14:00</p>
+            </div>
+            <div style="width: 26px; height: 26px; border-radius: 50%; border: 2px solid var(--brand-primary); display: flex; align-items: center; justify-content: center; color: var(--brand-primary); font-size: 12px; cursor: pointer;"><i class="fas fa-check"></i></div>
+          </div>
+
+          <div class="white-card" style="border-left: 4px solid var(--text-muted); opacity: 0.6; display: flex; align-items: center; justify-content: space-between;">
+            <div>
+              <span style="font-size: 11px; background: #F1F5F9; color: var(--text-muted); padding: 2px 8px; border-radius: 8px; font-weight: 700;">EARLY MORNING</span>
+              <h4 style="font-size: 16px; font-weight: 700; margin-top: 6px;">Atorvastatin Calcium</h4>
+              <p style="font-size: 12px; color: var(--text-muted); margin-top: 2px;">Dosage standard: 20mg • Half Pill</p>
+              <p style="font-size: 13px; color: var(--text-muted); font-weight: 600; margin-top: 8px;"><i class="fas fa-circle-check" style="color: var(--text-success);"></i> Logged at 08:15</p>
+            </div>
+            <div style="width: 26px; height: 26px; border-radius: 50%; background: var(--text-success); display: flex; align-items: center; justify-content: center; color: white; font-size: 12px;"><i class="fas fa-check"></i></div>
+          </div>
+
+        </div>
+        <div class="ios-home-indicator"></div>
+      </div>
+    </div>
+
+    <!-- SCREEN 10: CHAT SCREEN -->
+    <div class="canvas-item">
+      <div class="screen-tag">10. Chat Screen</div>
+      <div class="iphone-15-frame">
+        <div class="dynamic-island"></div>
+        <div class="ios-status-bar dark-text">
+          <div>9:41</div>
+          <div class="ios-icons"><i class="fas fa-signal"></i><i class="fas fa-wifi"></i><i class="fas fa-battery-full"></i></div>
+        </div>
+        
+        <div class="screen-content" style="padding: 20px 0 0 0; justify-content: space-between;">
+          <div class="header-action-bar" style="padding: 0 24px; margin-bottom: 12px;">
+            <div style="display: flex; align-items: center; gap: 12px;">
+              <div class="circle-icon-btn" style="width: 36px; height: 36px;"><i class="fas fa-chevron-left" style="font-size: 14px;"></i></div>
+              <div>
+                <h4 style="font-size: 15px; font-weight: 700;">Dr. Elena Rostova</h4>
+                <p style="font-size: 11px; color: var(--text-success); font-weight: 600;"><i class="fas fa-circle" style="font-size: 8px;"></i> Clinician Active</p>
+              </div>
+            </div>
+            <div style="display: flex; gap: 8px;">
+              <div class="circle-icon-btn" style="width: 38px; height: 38px;"><i class="fas fa-phone" style="font-size: 14px;"></i></div>
+              <div class="circle-icon-btn" style="width: 38px; height: 38px;"><i class="fas fa-video" style="font-size: 14px;"></i></div>
+            </div>
+          </div>
+
+          <!-- Chat Messaging View Container Stream Flow -->
+          <div style="flex: 1; background: #F8FAFC; padding: 24px; display: flex; flex-direction: column; gap: 16px; overflow-y: auto;">
+            <div style="align-self: flex-start; max-width: 80%; background: #FFFFFF; padding: 14px 16px; border-radius: 16px 16px 16px 4px; box-shadow: var(--card-shadow); font-size: 14px; line-height: 1.4; color: var(--text-dark);">Hello Sam, I reviewed your latest metabolic labs. Everything is trending properly inside parameters.</div>
+            <div style="align-self: flex-end; max-width: 80%; background: var(--brand-primary); color: white; padding: 14px 16px; border-radius: 16px 16px 4px 16px; font-size: 14px; line-height: 1.4; box-shadow: 0 4px 12px rgba(59,130,246,0.15);">Excellent! Should I maintain the same dosage metric for Metformin?</div>
+            <p style="text-align: center; font-size: 11px; color: var(--text-muted); font-weight: 600;">Dr. Elena is typing...</p>
+          </div>
+
+          <!-- Chat Bar Input Form Layer -->
+          <div style="background: #FFFFFF; padding: 16px 24px 32px 24px; border-top: 1px solid var(--bg-secondary); display: flex; align-items: center; gap: 12px;">
+            <i class="far fa-face-smile" style="font-size: 22px; color: var(--text-muted);"></i>
+            <input type="text" placeholder="Type verified clinical inquiry..." style="flex: 1; border: none; background: #F1F5F9; height: 44px; border-radius: 22px; padding: 0 16px; font-size: 14px; outline: none;">
+            <div style="width: 44px; height: 44px; background: var(--brand-primary); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white;"><i class="fas fa-paper-plane" style="font-size: 14px;"></i></div>
+          </div>
+        </div>
+        <div class="ios-home-indicator"></div>
+      </div>
+    </div>
+
+    <!-- SCREEN 11: EMERGENCY SOS -->
+    <div class="canvas-item">
+      <div class="screen-tag">11. Emergency SOS</div>
+      <div class="iphone-15-frame" style="background: #FFF5F5;">
+        <div class="dynamic-island"></div>
+        <div class="ios-status-bar dark-text">
+          <div>9:41</div>
+          <div class="ios-icons"><i class="fas fa-signal"></i><i class="fas fa-wifi"></i><i class="fas fa-battery-full"></i></div>
+        </div>
+        
+        <div class="screen-content" style="align-items: center; justify-content: space-between; padding-top: 20px;">
+          <div class="header-action-bar" style="width: 100%;">
+            <div class="circle-icon-btn" style="background: white;"><i class="fas fa-chevron-left"></i></div>
+            <h4 style="font-size: 16px; font-weight: 700; color: #EF4444;">CRITICAL EMERGENCY</h4>
+            <div style="width: 44px;"></div>
+          </div>
+
+          <div style="text-align: center;">
+            <h2 style="font-size: 26px; font-weight: 800; color: #1E293B;">Need Emergency Care?</h2>
+            <p style="color: var(--text-muted); font-size: 14px; margin-top: 6px; padding: 0 20px;">Pressing button triggers direct encrypted link payload to nearest response node.</p>
+          </div>
+
+          <!-- Pulsing Critical Emergency Trigger Layout Asset -->
+          <div style="width: 200px; height: 200px; background: rgba(239, 68, 68, 0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; position: relative;">
+            <div style="position: absolute; width: 100%; height: 100%; border: 2px solid rgba(239, 68, 68, 0.3); border-radius: 50%; scale: 1.2;"></div>
+            <div style="width: 154px; height: 154px; background: var(--sos-gradient); border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; color: white; box-shadow: 0 12px 36px rgba(239,68,68,0.4); cursor: pointer;">
+              <i class="fas fa-kit-medical" style="font-size: 40px; margin-bottom: 6px;"></i>
+              <span style="font-size: 20px; font-weight: 800; letter-spacing: 1px;">SOS</span>
+            </div>
+          </div>
+
+          <div class="white-card" style="width: 100%; display: flex; align-items: center; gap: 14px; border: 1px solid rgba(239,68,68,0.2); margin-bottom: 24px;">
+            <i class="fas fa-location-crosshairs" style="color: #EF4444; font-size: 22px;"></i>
+            <div>
+              <h5 style="font-size: 14px; font-weight: 700;">Current Broadcast Coordinates</h5>
+              <p style="font-size: 12px; color: var(--text-muted); margin-top: 2px;">Amity Univ Sector 4, Signal Node B</p>
+            </div>
+          </div>
+        </div>
+        <div class="ios-home-indicator"></div>
+      </div>
+    </div>
+
+    <!-- SCREEN 12: NOTIFICATIONS -->
+    <div class="canvas-item">
+      <div class="screen-tag">12. Notifications</div>
+      <div class="iphone-15-frame">
+        <div class="dynamic-island"></div>
+        <div class="ios-status-bar dark-text">
+          <div>9:41</div>
+          <div class="ios-icons"><i class="fas fa-signal"></i><i class="fas fa-wifi"></i><i class="fas fa-battery-full"></i></div>
+        </div>
+        
+        <div class="screen-content" style="padding-top: 20px;">
+          <div class="header-action-bar">
+            <div class="circle-icon-btn"><i class="fas fa-chevron-left"></i></div>
+            <h4 style="font-size: 16px; font-weight: 700;">Alerts Center</h4>
+            <span style="font-size: 13px; color: var(--brand-primary); font-weight: 600;">Clear All</span>
+          </div>
+
+          <div class="white-card" style="display: flex; gap: 14px; padding: 16px; margin-bottom: 12px; position: relative;">
+            <div style="position: absolute; top: 18px; right: 18px; width: 8px; height: 8px; background: var(--brand-primary); border-radius: 50%;"></div>
+            <div style="width: 40px; height: 40px; background: #EAF4FF; color: var(--brand-primary); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 16px; flex-shrink: 0;"><i class="far fa-calendar"></i></div>
+            <div>
+              <h5 style="font-size: 14px; font-weight: 700;">Appointment Confirmed</h5>
+              <p style="font-size: 12px; color: var(--text-muted); margin-top: 2px; line-height: 1.4;">Your telemetry consultation block with Dr. Elena has been logged on the node pipeline ledger.</p>
+              <span style="font-size: 11px; color: var(--text-muted); font-weight: 500; display: block; margin-top: 6px;">10 minutes ago</span>
+            </div>
+          </div>
+
+          <div class="white-card" style="display: flex; gap: 14px; padding: 16px; opacity: 0.7;">
+            <div style="width: 40px; height: 40px; background: #E6F9FF; color: var(--brand-secondary); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 16px; flex-shrink: 0;"><i class="fas fa-heart-pulse"></i></div>
+            <div>
+              <h5 style="font-size: 14px; font-weight: 700;">Ecosystem Sync Baseline</h5>
+              <p style="font-size: 12px; color: var(--text-muted); margin-top: 2px; line-height: 1.4;">Apple Watch telemetry profile synchronized successfully. 8,400 data points parsed.</p>
+              <span style="font-size: 11px; color: var(--text-muted); font-weight: 500; display: block; margin-top: 6px;">Yesterday</span>
+            </div>
+          </div>
+
+        </div>
+        <div class="ios-home-indicator"></div>
+      </div>
+    </div>
+
+    <!-- SCREEN 13: PROFILE -->
+    <div class="canvas-item">
+      <div class="screen-tag">13. Profile</div>
+      <div class="iphone-15-frame">
+        <div class="dynamic-island"></div>
+        <div class="ios-status-bar dark-text">
+          <div>9:41</div>
+          <div class="ios-icons"><i class="fas fa-signal"></i><i class="fas fa-wifi"></i><i class="fas fa-battery-full"></i></div>
+        </div>
+        
+        <div class="screen-content" style="padding-bottom: 0;">
+          <div class="header-action-bar" style="margin-bottom: 16px;">
+            <div style="width: 44px;"></div>
+            <h4 style="font-size: 16px; font-weight: 700;">Ecosystem Custodian</h4>
+            <div class="circle-icon-btn"><i class="fas fa-pen-to-square"></i></div>
+          </div>
+
+          <div style="display: flex; flex-direction: column; align-items: center; margin-bottom: 24px;">
+            <div style="width: 84px; height: 84px; border-radius: 50%; background: #EAF4FF; border: 3px solid white; box-shadow: var(--card-shadow); display: flex; align-items: center; justify-content: center; font-size: 28px; font-weight: 800; color: var(--brand-primary); margin-bottom: 12px;">SK</div>
+            <h3 style="font-size: 20px; font-weight: 700;">Sam Kumar</h3>
+            <span style="font-size: 12px; font-weight: 700; color: white; background: var(--brand-secondary); padding: 4px 12px; border-radius: 12px; margin-top: 6px; text-transform: uppercase; letter-spacing: 0.5px;">Premium Patient Tier</span>
+          </div>
+
+          <!-- Medical ID Premium High Contrast Quick Grid Header Card -->
+          <div class="white-card" style="background: var(--text-dark); color: white; padding: 18px; margin-bottom: 24px;">
+            <div style="display: flex; justify-content: space-between; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 10px; margin-bottom: 10px;">
+              <div><p style="font-size: 11px; color: var(--text-muted);">BLOOD TYPE</p><p style="font-size: 15px; font-weight: 700; margin-top: 2px; color: #22D3EE;">O Positive (O+)</p></div>
+              <div style="text-align: right;"><p style="font-size: 11px; color: var(--text-muted);">ALLERGIES</p><p style="font-size: 15px; font-weight: 700; margin-top: 2px; color: #FF4D7B;">Penicillin Mix</p></div>
+            </div>
+            <div>
+              <p style="font-size: 11px; color: var(--text-muted);">PRIMARY EMERGENCY ICE CELL CONTACT</p>
+              <p style="font-size: 14px; font-weight: 600; margin-top: 4px;"><i class="fas fa-phone" style="color: #EF4444; margin-right: 6px;"></i> +91 98765 43210</p>
+            </div>
+          </div>
+
+          <!-- Vertical List Options Anchors Grid -->
+          <div style="display: flex; flex-direction: column; gap: 8px;">
+            <div class="white-card" style="padding: 16px; display: flex; justify-content: space-between; align-items: center;"><div style="display: flex; align-items: center; gap: 12px;"><i class="fas fa-id-card" style="color: var(--brand-primary);"></i><span style="font-size: 14px; font-weight: 600;">Insurance Verification Codes</span></div><i class="fas fa-chevron-right" style="font-size: 12px; color: var(--text-muted);"></i></div>
+            <div class="white-card" style="padding: 16px; display: flex; justify-content: space-between; align-items: center;"><div style="display: flex; align-items: center; gap: 12px;"><i class="fas fa-clock-rotate-left" style="color: var(--brand-primary);"></i><span style="font-size: 14px; font-weight: 600;">Ecosystem Mutation Logs</span></div><i class="fas fa-chevron-right" style="font-size: 12px; color: var(--text-muted);"></i></div>
+          </div>
+
+        </div>
+
+        <div class="bottom-nav-bar" style="margin-top: auto;">
+          <div class="nav-item"><i class="fas fa-house"></i><span>Home</span></div>
+          <div class="nav-item"><i class="far fa-calendar"></i><span>Booking</span></div>
+          <div class="nav-item"><i class="far fa-file-lines"></i><span>Reports</span></div>
+          <div class="nav-item"><i class="far fa-comment-dots"></i><span>Chat</span></div>
+          <div class="nav-item active"><i class="far fa-user"></i><span>Profile</span></div>
+        </div>
+        <div class="ios-home-indicator"></div>
+      </div>
+    </div>
+
+    <!-- SCREEN 14: SETTINGS -->
+    <div class="canvas-item">
+      <div class="screen-tag">14. Settings</div>
+      <div class="iphone-15-frame">
+        <div class="dynamic-island"></div>
+        <div class="ios-status-bar dark-text">
+          <div>9:41</div>
+          <div class="ios-icons"><i class="fas fa-signal"></i><i class="fas fa-wifi"></i><i class="fas fa-battery-full"></i></div>
+        </div>
+        
+        <div class="screen-content" style="padding-top: 20px;">
+          <div class="header-action-bar">
+            <div class="circle-icon-btn"><i class="fas fa-chevron-left"></i></div>
+            <h4 style="font-size: 16px; font-weight: 700;">System Preferences</h4>
+            <div style="width: 44px;"></div>
+          </div>
+
+          <div class="white-card" style="padding: 6px 16px; margin-bottom: 20px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--bg-secondary);">
+              <div style="display: flex; align-items: center; gap: 12px;"><i class="far fa-bell" style="color: var(--brand-primary);"></i><span style="font-size: 14px; font-weight: 600;">Push Reminders</span></div>
+              <div style="width: 44px; height: 24px; background: var(--brand-primary); border-radius: 12px; position: relative;"><div style="position: absolute; right: 2px; top: 2px; width: 20px; height: 20px; background: white; border-radius: 50%;"></div></div>
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: center; padding: 14px 0;">
+              <div style="display: flex; align-items: center; gap: 12px;"><i class="fas fa-eye" style="color: var(--brand-primary);"></i><span style="font-size: 14px; font-weight: 600;">Dark Mode Engine</span></div>
+              <div style="width: 44px; height: 24px; background: #CBD5E1; border-radius: 12px; position: relative;"><div style="position: absolute; left: 2px; top: 2px; width: 20px; height: 20px; background: white; border-radius: 50%;"></div></div>
+            </div>
+          </div>
+
+          <h4 style="font-size: 15px; font-weight: 700; margin-bottom: 12px;">Hardware Nodes Linked</h4>
+          <div class="white-card" style="padding: 16px; display: flex; align-items: center; justify-content: space-between; margin-bottom: 32px;">
+            <div style="display: flex; align-items: center; gap: 12px;"><i class="fab fa-apple" style="font-size: 20px; color: var(--text-dark);"></i><div><h5 style="font-size: 14px; font-weight: 700;">Apple Watch Series Ultra</h5><p style="font-size: 11px; color: var(--text-success); font-weight: 600; margin-top: 1px;">Live Synchronization Connected</p></div></div>
+            <i class="fas fa-circle-check" style="color: var(--text-success);"></i>
+          </div>
+
+          <button class="btn-white" style="border: 1px solid rgba(239,68,68,0.2); color: #EF4444; margin-top: auto;">
+            <i class="fas fa-arrow-right-from-bracket"></i>
+            <span>Sever Node Access Session</span>
+          </button>
+        </div>
+        <div class="ios-home-indicator"></div>
+      </div>
+    </div>
+
+    <!-- SCREEN 15: FITNESS TRACKING -->
+    <div class="canvas-item">
+      <div class="screen-tag">15. Fitness Tracking</div>
+      <div class="iphone-15-frame">
+        <div class="dynamic-island"></div>
+        <div class="ios-status-bar dark-text">
+          <div>9:41</div>
+          <div class="ios-icons"><i class="fas fa-signal"></i><i class="fas fa-wifi"></i><i class="fas fa-battery-full"></i></div>
+        </div>
+        
+        <div class="screen-content" style="padding-bottom: 0;">
+          <div class="header-action-bar" style="margin-bottom: 16px;">
+            <div class="circle-icon-btn"><i class="fas fa-chevron-left"></i></div>
+            <h4 style="font-size: 16px; font-weight: 700;">Kinematic Telemetry</h4>
+            <div class="circle-icon-btn"><i class="fas fa-share-nodes"></i></div>
+          </div>
+
+          <div class="white-card" style="text-align: center; padding: 24px; margin-bottom: 20px; background: linear-gradient(180deg, #FFFFFF 0%, #F4FAFF 100%);">
+            <p style="font-size: 12px; color: var(--text-muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px;">Active Burn Log Totals</p>
+            <h2 style="font-size: 36px; font-weight: 800; color: var(--text-dark); margin-top: 4px;">4,850 <span style="font-size: 16px; font-weight: 500; color: var(--text-muted);">STEPS</span></h2>
+            
+            <!-- Progress Bar Loading Track Component Indicator Specs -->
+            <div style="width: 100%; height: 8px; background: var(--bg-secondary); border-radius: 4px; margin-top: 16px; overflow: hidden;">
+              <div style="width: 65%; height: 100%; background: var(--premium-gradient); border-radius: 4px;"></div>
+            </div>
+            <div style="display: flex; justify-content: space-between; font-size: 11px; color: var(--text-muted); font-weight: 600; margin-top: 8px;">
+              <span>65% OF OBJECTIVE</span><span>Objective: 8,000</span>
+            </div>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px;">
+            <div class="white-card" style="padding: 16px;">
+              <i class="fas fa-fire" style="color: #FF5E3A; font-size: 18px;"></i>
+              <p style="font-size: 12px; color: var(--text-muted); margin-top: 8px; font-weight: 500;">Active Metabolic Cal</p>
+              <h4 style="font-size: 18px; font-weight: 700; margin-top: 2px;">320 <span style="font-size: 11px; font-weight: 400; color: var(--text-muted);">kcal</span></h4>
+            </div>
+            <div class="white-card" style="padding: 16px;">
+              <i class="fas fa-hourglass-half" style="color: var(--brand-secondary); font-size: 18px;"></i>
+              <p style="font-size: 12px; color: var(--text-muted); margin-top: 8px; font-weight: 500;">Exercise Duration</p>
+              <h4 style="font-size: 18px; font-weight: 700; margin-top: 2px;">45 <span style="font-size: 11px; font-weight: 400; color: var(--text-muted);">mins</span></h4>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="bottom-nav-bar" style="margin-top: auto;">
+          <div class="nav-item active"><i class="fas fa-house"></i><span>Home</span></div>
+          <div class="nav-item"><i class="far fa-calendar"></i><span>Booking</span></div>
+          <div class="nav-item"><i class="far fa-file-lines"></i><span>Reports</span></div>
+          <div class="nav-item"><i class="far fa-comment-dots"></i><span>Chat</span></div>
+          <div class="nav-item"><i class="far fa-user"></i><span>Profile</span></div>
+        </div>
+        <div class="ios-home-indicator"></div>
+      </div>
+    </div>
+
+    <!-- SCREEN 16: PRESCRIPTION UPLOAD -->
+    <div class="canvas-item">
+      <div class="screen-tag">16. Prescription Upload</div>
+      <div class="iphone-15-frame">
+        <div class="dynamic-island"></div>
+        <div class="ios-status-bar dark-text">
+          <div>9:41</div>
+          <div class="ios-icons"><i class="fas fa-signal"></i><i class="fas fa-wifi"></i><i class="fas fa-battery-full"></i></div>
+        </div>
+        
+        <div class="screen-content" style="padding-top: 20px;">
+          <div class="header-action-bar">
+            <div class="circle-icon-btn"><i class="fas fa-chevron-left"></i></div>
+            <h4 style="font-size: 16px; font-weight: 700;">Parse Pharmacy Script</h4>
+            <div style="width: 44px;"></div>
+          </div>
+
+          <!-- Dash-Border High-Fidelity Capture Frame/Dropzone Container Component -->
+          <div style="border: 2px dashed #3B82F6; background: rgba(59,130,246,0.03); border-radius: 24px; padding: 40px 20px; text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; margin-bottom: 24px; cursor: pointer;">
+            <div style="width: 64px; height: 64px; background: #EAF4FF; color: var(--brand-primary); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 24px;"><i class="fas fa-cloud-arrow-up"></i></div>
+            <div>
+              <h4 style="font-size: 15px; font-weight: 700;">Upload Prescription Slip Document</h4>
+              <p style="font-size: 12px; color: var(--text-muted); margin-top: 4px; padding: 0 10px;">Supports direct parsing indexing for PDF, JPEG textures under clinical token scanning standards.</p>
+            </div>
+          </div>
+
+          <h4 style="font-size: 15px; font-weight: 700; margin-bottom: 12px;">Active Parsing Queue</h4>
+          <div class="white-card" style="display: flex; align-items: center; justify-content: space-between; padding: 14px 18px;">
+            <div style="display: flex; align-items: center; gap: 12px;"><i class="far fa-file-image" style="font-size: 20px; color: var(--brand-primary);"></i><div><h5 style="font-size: 13px; font-weight: 700;">rx_alpha_log_v2.jpeg</h5><p style="font-size: 11px; color: var(--text-muted); margin-top: 1px;">File Weight: 2.4 MB</p></div></div>
+            <span style="font-size: 11px; font-weight: 700; color: var(--text-success); background: #E6F9FF; padding: 4px 8px; border-radius: 8px;">Parsed</span>
+          </div>
+
+          <button class="btn-gradient" style="margin-top: auto;">Commit Image Matrix to Pipeline</button>
+        </div>
+        <div class="ios-home-indicator"></div>
+      </div>
+    </div>
+
+    <!-- SCREEN 17: PAYMENT -->
+    <div class="canvas-item">
+      <div class="screen-tag">17. Payment</div>
+      <div class="iphone-15-frame">
+        <div class="dynamic-island"></div>
+        <div class="ios-status-bar dark-text">
+          <div>9:41</div>
+          <div class="ios-icons"><i class="fas fa-signal"></i><i class="fas fa-wifi"></i><i class="fas fa-battery-full"></i></div>
+        </div>
+        
+        <div class="screen-content" style="padding-top: 20px;">
+          <div class="header-action-bar">
+            <div class="circle-icon-btn"><i class="fas fa-chevron-left"></i></div>
+            <h4 style="font-size: 16px; font-weight: 700;">Checkout Gateway</h4>
+            <div style="width: 44px;"></div>
+          </div>
+
+          <div class="white-card" style="margin-bottom: 24px; text-align: center; padding: 20px 0;">
+            <p style="font-size: 12px; color: var(--text-muted); font-weight: 600;">CONSULTATION VALUE BALANCE DUE</p>
+            <h1 style="font-size: 32px; font-weight: 800; color: var(--text-dark); margin-top: 4px;">$120.00</h1>
+          </div>
+
+          <h4 style="font-size: 15px; font-weight: 700; margin-bottom: 12px;">Select Payment System Channel</h4>
+          
+          <!-- Premium Active Selection Radio Payment Card Module Component -->
+          <div class="white-card" style="border: 2px solid var(--brand-primary); display: flex; align-items: center; justify-content: space-between; padding: 16px; margin-bottom: 12px; cursor: pointer;">
+            <div style="display: flex; align-items: center; gap: 14px;"><i class="fab fa-apple-pay" style="font-size: 32px; color: var(--text-dark);"></i><span style="font-size: 14px; font-weight: 600;">Apple Pay Express Linked Hub</span></div>
+            <div style="width: 20px; height: 20px; border-radius: 50%; background: var(--brand-primary); display: flex; align-items: center; justify-content: center; color: white; font-size: 10px;"><i class="fas fa-circle"></i></div>
+          </div>
+
+          <div class="white-card" style="display: flex; align-items: center; justify-content: space-between; padding: 16px; cursor: pointer; opacity: 0.7;">
+            <div style="display: flex; align-items: center; gap: 14px;"><i class="far fa-credit-card" style="font-size: 20px; color: var(--brand-primary);"></i><span style="font-size: 14px; font-weight: 600;">Credit/Debit Account Matrix</span></div>
+            <div style="width: 20px; height: 20px; border-radius: 50%; border: 2px solid var(--bg-secondary);"></div>
+          </div>
+
+          <button class="btn-gradient" style="margin-top: auto;">Execute Token Validation Exchange</button>
+        </div>
+        <div class="ios-home-indicator"></div>
+      </div>
+    </div>
+
+    <!-- SCREEN 18: CONFIRMATION SCREEN -->
+    <div class="canvas-item">
+      <div class="screen-tag">18. Confirmation</div>
+      <div class="iphone-15-frame" style="background: linear-gradient(180deg, #F4FAFF 0%, #EAF4FF 100%);">
+        <div class="dynamic-island"></div>
+        <div class="ios-status-bar dark-text">
+          <div>9:41</div>
+          <div class="ios-icons"><i class="fas fa-signal"></i><i class="fas fa-wifi"></i><i class="fas fa-battery-full"></i></div>
+        </div>
+        
+        <div class="screen-content" style="justify-content: center; align-items: center; text-align: center; gap: 24px;">
+          <!-- High Fidelity Success Checkmark Asset Shield Layout Module -->
+          <div style="width: 84px; height: 84px; background: #E6F9FF; border-radius: 50%; display: flex; align-items: center; justify-content: center; position: relative;">
+            <div style="position: absolute; width: 100%; height: 100%; border: 4px solid var(--brand-secondary); border-radius: 50%; scale: 1.15; opacity: 0.4;"></div>
+            <i class="fas fa-shield-check" style="font-size: 36px; color: var(--brand-primary);"></i>
+          </div>
+
+          <div>
+            <h2 style="font-size: 24px; font-weight: 800; color: var(--text-dark);">Session Successfully Logged</h2>
+            <p style="color: var(--text-muted); font-size: 14px; margin-top: 8px; padding: 0 16px; line-height: 1.4;">Transaction confirmed. Your telehealth session with Dr. Elena Rostova is officially booked on the node ledger system pipeline.</p>
+          </div>
+
+          <div class="white-card" style="width: 100%; text-align: left; padding: 16px 20px;">
+            <p style="font-size: 11px; color: var(--text-muted); font-weight: 600;">VERIFIED BLOCK LEDGER ID</p>
+            <p style="font-size: 13px; font-family: monospace; color: var(--text-dark); margin-top: 4px; word-break: break-all;">TX_NODE_8841A_FF903X</p>
+          </div>
+
+          <button class="btn-gradient" style="width: 100%; margin-top: 20px;">Return to Dashboard Home</button>
+        </div>
+        <div class="ios-home-indicator"></div>
+      </div>
+    </div>
+
+  </div>
+
+</body>
+</html>
